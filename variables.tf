@@ -8,6 +8,14 @@ variable "environment" {
 
 }
 
+variable "component" {
+  type = string
+
+}
+variable "rule_priority" {
+  type = string
+
+}
 
 
 variable "zone_id" {
@@ -24,3 +32,4 @@ variable "app_version" {
   default = "v4"
 
 }
+
