@@ -46,14 +46,14 @@ resource "aws_ec2_instance_state" "main" {
 
 ## creating the AMI catalogue
 resource "aws_ami_from_instance" "main" {
-  name               = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.catalogue.id}" #roboshop-dev-catalogue-v4-instance_id
+  name               = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.main.id}" #roboshop-dev-catalogue-v4-instance_id
   source_instance_id = aws_ec2_instance_state.main.id
 
   depends_on = [aws_ec2_instance_state.main]
   tags = merge(
     local.common_tags,
     {
-      Name = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.catalogue.id}" #roboshop-dev-catalogue-v4-instance_id
+      Name = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.main.id}" #roboshop-dev-catalogue-v4-instance_id
     }
   )
 }
