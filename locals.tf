@@ -8,6 +8,7 @@ locals {
     Project     = var.project
     Environment = var.environment
     Terraform   = "true"
+    Name        = "${var.project}-${var.environment}-bastion"
 
   }
   vpc_id                    = data.aws_ssm_parameter.vpc_id.value
